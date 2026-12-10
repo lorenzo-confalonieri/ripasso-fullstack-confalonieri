@@ -1,0 +1,13 @@
+@if (loading()) {
+  <p>Caricamento…</p>
+} @else if (errore()) {
+  <p>{{ errore() }}</p>
+} @else {
+  @for (p of prodotti(); track p.id) {
+    <div class="card">
+      <h3>{{ p.nome }}</h3>
+      <p>{{ p.prezzo_ivato | currency:'EUR' }}</p>
+      <a [routerLink]="['/prodotto', p.id]">Vedi dettaglio</a>
+    </div>
+  } @empty { <p>Nessun prodotto</p> }
+}
