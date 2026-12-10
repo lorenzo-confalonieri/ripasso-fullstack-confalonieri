@@ -1,0 +1,9 @@
+@if (errore()) {
+  <p>{{ errore() }}</p>
+}
+@if (prodotto(); as p) {
+  <h2>{{ p.nome }}</h2>
+  <p>{{ p.prezzo_ivato | currency:'EUR' }}</p>
+  <button (click)="cart.aggiungi(p)">Aggiungi al carrello</button>
+}
+<a routerLink="/">Torna alla lista</a>
