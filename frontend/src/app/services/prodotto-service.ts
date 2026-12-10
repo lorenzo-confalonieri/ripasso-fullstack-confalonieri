@@ -11,4 +11,8 @@ export class ProdottoService {
   getProdotti(): Observable<Prodotto[]> {
     return this.http.get<Prodotto[]>(this.url);
   }
+
+  getProdotto(id: number): Observable<Prodotto> {
+    return this.http.get<Prodotto>(`${this.url}/${id}`);
+  }
 }
