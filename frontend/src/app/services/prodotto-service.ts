@@ -15,4 +15,9 @@ export class ProdottoService {
   getProdotto(id: number): Observable<Prodotto> {
     return this.http.get<Prodotto>(`${this.url}/${id}`);
   }
+
+  creaOrdine(o: { cliente: string; totale: number; prodotti: number[] })
+      : Observable<{ id: number }> {
+    return this.http.post<{ id: number }>('/api/ordini', o);
+  }
 }

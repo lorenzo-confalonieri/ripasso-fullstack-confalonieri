@@ -8,6 +8,7 @@
       <h3>{{ p.nome }}</h3>
       <p>{{ p.prezzo_ivato | currency:'EUR' }}</p>
       <a [routerLink]="['/prodotto', p.id]">Vedi dettaglio</a>
+      <button (click)="cart.aggiungi(p)">Aggiungi al carrello</button>
     </div>
   } @empty { <p>Nessun prodotto</p> }
 }
